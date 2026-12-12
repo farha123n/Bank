@@ -105,4 +105,8 @@ public class Account {
                 ", Holder: " + holderName +
                 ", Balance: " + balance;
     }
+
+    public void setBalance(double v) {
+        this.balance=v;
+    }
 }

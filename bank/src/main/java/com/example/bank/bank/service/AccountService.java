@@ -2,6 +2,8 @@ package com.example.bank.bank.service;
 
 import com.example.bank.bank.entity.Account;
 import com.example.bank.bank.entity.Transaction;
+import com.example.bank.bank.exp.AccountNotFoundException;
+import com.example.bank.bank.exp.InsufficientFundsException;
 import com.example.bank.bank.repository.AccountRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,10 +22,10 @@ public class AccountService {
     @Transactional
     public Account createAccount(String holderName, double initialDeposit) {
         if (holderName == null || holderName.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new InsufficientFundsException("give a positive value");
         }
         if (initialDeposit < 0) {
-            throw new IllegalArgumentException((String.valueOf(HttpStatus.BAD_REQUEST)));
+            throw new InsufficientFundsException("give a positive value");
         }
         Account account = new Account(holderName);
         if (initialDeposit > 0) {
@@ -35,21 +37,17 @@ public class AccountService {
     public List<Transaction> getTransactions(Long id) {
 
         Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Account not found"
-                ));
+                .orElseThrow(() -> new AccountNotFoundException("Account not found"));
 
         return List.copyOf(account.getTransactions());
     }
     public Account deposit(Long id, double amount) {
 
         Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Account not found"));
+                .orElseThrow(() ->new AccountNotFoundException("Account not found"));
 
         if (amount <= 0) {
-            throw new IllegalArgumentException(
-                    "Amount must be greater than zero");
+            throw new InsufficientFundsException("give a positive value");
         }
 
         account.deposit(amount);
@@ -64,17 +62,14 @@ public class AccountService {
     public Account withdraw(Long id, double amount) {
 
         Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Account not found"));
+                .orElseThrow(() ->new AccountNotFoundException("Account not found"));
 
         if (amount <= 0) {
-            throw new IllegalArgumentException(
-                    "Amount must be greater than zero");
+            throw new InsufficientFundsException("give a positive value");
         }
 
         if (account.getBalance() < amount) {
-            throw new IllegalArgumentException(
-                    "Insufficient balance");
+            throw new InsufficientFundsException("give a valid value");
         }
 
         account.withdraw(amount);
@@ -85,4 +80,14 @@ public class AccountService {
     public Account getAccountById(Long id) {
         return accountRepository.findById(id).orElseThrow(() -> new RuntimeException(String.valueOf(HttpStatus.NOT_FOUND)))
 ;    }
+    public Double getAccountBalance(Long id) {
+        Account account = accountRepository.findById(id)
+                .orElseThrow(() ->
+                        new AccountNotFoundException(
+                                "Account not found with ID: " + id
+                        )
+                );
+
+        return account.getBalance();
+    }
 }

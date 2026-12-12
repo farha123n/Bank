@@ -4,6 +4,7 @@ import com.example.bank.bank.entity.Account;
 import com.example.bank.bank.entity.Transaction;
 import com.example.bank.bank.entity.TransactionRequest;
 import com.example.bank.bank.service.AccountService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -53,7 +54,7 @@ public class AccountController {
     @PostMapping("/accounts/{id}/deposit")
     public ResponseEntity<?> deposit(
             @PathVariable Long id,
-            @RequestBody TransactionRequest transactionRequest) {
+          @Valid @RequestBody TransactionRequest transactionRequest) {
 
         try {
             Account account = accountService.deposit(
@@ -89,6 +90,14 @@ public class AccountController {
             return ResponseEntity.badRequest()
                     .body(e.getMessage());
         }
+    }
+    @GetMapping("/{id}/balance")
+    public ResponseEntity<Double> getAccountBalance(
+            @PathVariable Long id) {
+
+        Double balance = accountService.getAccountBalance(id);
+
+        return ResponseEntity.ok(balance);
     }
 
 }
