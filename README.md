@@ -1,99 +1,36 @@
-Java Banking System
 
-A simple console-based Banking Management System built using Java. This project allows users to create bank accounts, deposit money, withdraw money, and view account information through a menu-driven interface.
 
+AuthorBanking REST API
+A RESTful Banking Management API built with Java 17 and Spring Boot 4, featuring account management, deposits, withdrawals, fund transfers, balance inquiries, and transaction history.
+
+The project demonstrates layered architecture, REST API development, database persistence, input validation, centralized exception handling, API documentation, and unit testing with JUnit and Mockito.
 Features
-
-Open Account: Create a new bank account with a unique account number.
-
-Deposit Money: Deposit money into an existing account.
-
-Withdraw Money: Withdraw money while checking the available balance.
-
-Find Account: Search for an account using its account number.
-
-List Accounts: Display all existing bank accounts.
-
-Input Validation: Prevent negative deposits, invalid withdrawals, and withdrawals exceeding the available balance.
-
-Technologies Used
-
-Java
-
-Java Collections Framework
-
-Java Streams API
-
-Lambda Expressions
-
-Scanner (User Input)
-
-Project Structure
-
-BankingSystem/
-├── src/
-│   ├── Main.java
-│   ├── Bank.java
-│   └── Account.java
-└── README.md
-
-How to Run
-
-Clone the repository:
-
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-Open the project in IntelliJ IDEA or another Java IDE.
-
-Compile and run Main.java.
-
-Follow the menu displayed in the console.
-
-Application Menu
-
-===== BANK MANAGEMENT SYSTEM =====
-
-1. Open account
-2. Deposit
-3. Withdraw
-4. List accounts
-5. Exit
-
-Choose an option:
-
-Java Concepts Practised
-
-Object-Oriented Programming (OOP)
-
-Encapsulation
-
-Classes and Objects
-
-ArrayList and List
-
-Java Streams (filter, findFirst, orElse)
-
-Lambda Expressions
-
-Method Reusability
-
-Conditional Statements and Loops
-
-Future Improvements
-
-Store account information in a database.
-
-Implement transaction history.
-
-Add account authentication.
-
-Generate unique account numbers reliably.
-
-Implement exception handling.
-
-Build a REST API using Spring Boot.
-
-Author
+- Create and manage bank accounts.
+- Retrieve all accounts.
+- Retrieve account details by ID.
+- Check account balance.
+- Deposit money into an account.
+- Withdraw money from an account.
+- Transfer money between accounts.
+- Retrieve account transaction history.
+- Validate incoming requests using Jakarta Bean Validation.
+- Handle application exceptions centrally.
+- Generate interactive API documentation using Swagger/OpenAPI.
+- Unit test service business logic using JUnit 5 and Mockito.
+- Persist data using H2 file-based database storage.
+Technology Stack
+Technology	Purpose
+Java 17	Programming language
+Spring Boot 4.2.0	Backend framework
+Spring Web MVC	REST API development
+Spring Data JPA	Database operations
+Hibernate	ORM
+H2 Database	Database storage
+Maven	Dependency management
+JUnit 5	Unit testing
+Mockito	Mocking dependencies
+Jakarta Validation	Request validation
+Springdoc OpenAPI	API documentation
 
 Farhan Ahmed
 
